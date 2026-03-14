@@ -1,0 +1,19 @@
+{
+  "name": "e2e-flake-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start:web": "node server.mjs",
+    "test:e2e": "playwright test",
+    "test:e2e:ci": "playwright test --workers=2 --retries=0",
+    "jenkins:up": "docker compose -f jenkins/docker-compose.yml up -d --build",
+    "jenkins:down": "docker compose -f jenkins/docker-compose.yml down",
+    "report:show": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.10.1",
+    "typescript": "^5.7.2"
+  }
+}

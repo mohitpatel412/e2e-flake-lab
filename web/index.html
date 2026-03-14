@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Northstar Store</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <p class="badge">SPRING DROP</p>
+        <h1 id="app-title">Northstar Store</h1>
+        <p id="subtitle">Performance basics for people who ship fast.</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="catalog-wrap">
+        <div class="toolbar">
+          <h2>Catalog</h2>
+          <label class="search-wrap">
+            <span>Search</span>
+            <input id="search-input" type="search" placeholder="Try: hoodie, tee, bottle" />
+          </label>
+        </div>
+        <div id="status-text" class="stock-status">idle</div>
+        <div id="product-grid" class="product-grid" aria-live="polite"></div>
+      </section>
+
+      <aside class="cart-wrap">
+        <h2 id="checkout-title">Checkout</h2>
+        <p class="cart-subtitle">Review items before placing order.</p>
+        <ul id="cart-list" class="cart-list"></ul>
+        <p id="total-price" class="total">Total: $0.00</p>
+        <button id="checkout-btn" class="checkout-btn">Place Order</button>
+      </aside>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
