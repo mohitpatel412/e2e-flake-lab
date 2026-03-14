@@ -56,27 +56,7 @@ function New-JobConfigXml {
   <actions/>
   <description>Pipeline job for e2e-flake-lab MCP validation</description>
   <keepDependencies>false</keepDependencies>
-  <properties>
-    <hudson.model.ParametersDefinitionProperty>
-      <parameterDefinitions>
-        <hudson.model.BooleanParameterDefinition>
-          <name>FORCE_REGRESSION</name>
-          <description>Set INTENTIONAL_REGRESSION=1 and force deterministic failure</description>
-          <defaultValue>false</defaultValue>
-        </hudson.model.BooleanParameterDefinition>
-        <hudson.model.BooleanParameterDefinition>
-          <name>FLAKE_MODE</name>
-          <description>Set FLAKE_MODE=1 to increase intermittent failures</description>
-          <defaultValue>true</defaultValue>
-        </hudson.model.BooleanParameterDefinition>
-        <hudson.model.BooleanParameterDefinition>
-          <name>MARK_UNSTABLE_INSTEAD_OF_FAIL</name>
-          <description>Convert test failures to UNSTABLE instead of FAILURE</description>
-          <defaultValue>true</defaultValue>
-        </hudson.model.BooleanParameterDefinition>
-      </parameterDefinitions>
-    </hudson.model.ParametersDefinitionProperty>
-  </properties>
+  <properties/>
   <definition class="org.jenkinsci.plugins.workflow.cps.CpsScmFlowDefinition" plugin="workflow-cps">
     <scm class="hudson.plugins.git.GitSCM" plugin="git">
       <configVersion>2</configVersion>

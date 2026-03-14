@@ -1,11 +1,11 @@
 # e2e-flake-lab
 
-Dummy Playwright project with a basic ecommerce webpage, designed to intentionally produce flaky and failing CI runs so you can validate `mcp-flake-intel`.
+Dummy Playwright project with a basic ecommerce webpage, designed to produce flaky and failing CI runs so you can validate `mcp-flake-intel`.
 
 ## What this project gives you
 
 - Intermittent Playwright failures (`tests/flaky.spec.ts`)
-- Optional deterministic regression failure (`tests/regression.spec.ts`)
+- Stable baseline coverage (`tests/regression.spec.ts`)
 - Interactive webpage under `web/` served by `server.mjs`
 - Artifacts and reports (`playwright-report/results.json`, `junit.xml`, HTML report)
 - GitHub Actions workflow for run/history/artifact analysis
@@ -41,12 +41,7 @@ npm run start:web
 
 Workflow file: `.github/workflows/e2e-flaky.yml`
 
-Manual run controls (`workflow_dispatch`):
-
-- `force_regression=true` -> deterministic failure
-- `flake_mode=true` -> more intermittent flake
-
-CI runs `npm run test:e2e:ci`. Behavior changes only through workflow inputs/environment.
+CI runs `npm run test:e2e:ci`.
 
 Use these run IDs with `analyze_run_failure`, `get_run_commit_diff`, `list_run_artifacts`, and `check_flake_history`.
 
@@ -54,13 +49,7 @@ Use these run IDs with `analyze_run_failure`, `get_run_commit_diff`, `list_run_a
 
 Pipeline file: `Jenkinsfile`
 
-Parameters:
-
-- `FORCE_REGRESSION`: deterministic failure switch
-- `FLAKE_MODE`: intermittent flake switch
-- `MARK_UNSTABLE_INSTEAD_OF_FAIL`: mark red test stage as `UNSTABLE` for stability-pattern testing
-
-Jenkins runs `npm run test:e2e:ci`; parameters only control environment.
+Jenkins runs `npm run test:e2e:ci`.
 
 Use the resulting Jenkins job/build URL with `analyze_jenkins_url`.
 
@@ -94,11 +83,11 @@ npm run jenkins:down
 
 ## Suggested validation flow with mcp-flake-intel
 
-1. Trigger 5-10 GitHub runs with mixed settings (some pass, some flaky fail, some forced fail).
+1. Trigger 5-10 GitHub runs to build history (some pass, some flaky fail).
 2. Call `check_flake_history` for this workflow.
 3. Pick one failed run and call:
    - `analyze_run_failure`
    - `get_run_commit_diff`
    - `list_run_artifacts`
 4. Run tests locally once and call `analyze_local_playwright_report` on `./playwright-report/results.json`.
-5. Trigger Jenkins builds with different parameter combinations and call `analyze_jenkins_url` on the job/build URL.
+5. Trigger Jenkins builds and call `analyze_jenkins_url` on the job/build URL.
