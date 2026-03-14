@@ -57,6 +57,14 @@ Use the resulting Jenkins job/build URL with `analyze_jenkins_url`.
 
 From this project root:
 
+1. Create `.env` from template and fill credentials:
+
+```bash
+cp .env.example .env
+```
+
+2. Start Jenkins:
+
 ```bash
 npm run jenkins:up
 ```
@@ -64,16 +72,15 @@ npm run jenkins:up
 Jenkins UI will be available at:
 
 - `http://localhost:8085`
-- default user: `admin`
-- default password: `admin123`
+- user/password come from `.env` (`JENKINS_ADMIN_ID`, `JENKINS_ADMIN_PASSWORD`)
 
-Create/update the pipeline job automatically (PowerShell):
+3. Create/update the pipeline job automatically (PowerShell):
 
 ```powershell
 .\jenkins\setup-local.ps1 -RepoUrl "https://github.com/<your-user>/<your-repo>.git" -Branch "main" -JobName "e2e-flake-lab"
 ```
 
-This creates a Jenkins Pipeline job that reads this repo's `Jenkinsfile`.
+This uses only `.env` values for Jenkins URL/auth and creates a Pipeline job that reads this repo's `Jenkinsfile`.
 
 Stop Jenkins:
 

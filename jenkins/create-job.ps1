@@ -3,12 +3,16 @@ param(
   [string]$RepoUrl,
   [string]$Branch = "main",
   [string]$JobName = "e2e-flake-lab",
-  [string]$JenkinsUrl = "http://localhost:8085",
-  [string]$User = "admin",
-  [string]$Password = "admin123"
+  [string]$JenkinsUrl = $env:JENKINS_URL,
+  [string]$User = $env:JENKINS_USER,
+  [string]$Password = $env:JENKINS_API_TOKEN
 )
 
 $ErrorActionPreference = "Stop"
+
+if ([string]::IsNullOrWhiteSpace($JenkinsUrl) -or [string]::IsNullOrWhiteSpace($User) -or [string]::IsNullOrWhiteSpace($Password)) {
+  throw "Missing required Jenkins auth settings. Set JENKINS_URL, JENKINS_USER, and JENKINS_API_TOKEN (for example via project .env)."
+}
 
 function Wait-ForJenkins {
   param(
@@ -37,10 +41,15 @@ function Get-Crumb {
     [pscredential]$Credential
   )
 
-  $crumbInfo = Invoke-RestMethod -Uri "$BaseUrl/crumbIssuer/api/json" -Method Get -Credential $Credential -UseBasicParsing
-  return @{
-    Name = $crumbInfo.crumbRequestField
-    Value = $crumbInfo.crumb
+  try {
+    $crumbInfo = Invoke-RestMethod -Uri "$BaseUrl/crumbIssuer/api/json" -Method Get -Credential $Credential -UseBasicParsing
+    return @{
+      Name = $crumbInfo.crumbRequestField
+      Value = $crumbInfo.crumb
+    }
+  } catch {
+    Write-Host "Warning: Failed to fetch Jenkins crumb. Continuing without crumb header."
+    return $null
   }
 }
 
@@ -91,7 +100,10 @@ Wait-ForJenkins -BaseUrl $JenkinsUrl
 Write-Host "Jenkins is up."
 
 $crumb = Get-Crumb -BaseUrl $JenkinsUrl -Credential $credential
-$headers = @{ $crumb.Name = $crumb.Value }
+$headers = @{}
+if ($crumb) {
+  $headers[$crumb.Name] = $crumb.Value
+}
 $configXml = New-JobConfigXml -Repo $RepoUrl -BranchName $Branch
 
 $jobEncoded = [Uri]::EscapeDataString($JobName)
